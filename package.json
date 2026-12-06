@@ -72,7 +72,7 @@
     "@huggingface/transformers": "4.3.1",
     "@mlc-ai/web-llm": "0.2.86",
     "@supabase/supabase-js": "2.117.3",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "highlight.js": "11.12.0",
     "katex": "0.19.0",
     "lucide": "1.57.0",
