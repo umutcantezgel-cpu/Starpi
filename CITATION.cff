@@ -7,8 +7,8 @@ authors:
   - family-names: Tezgel
     given-names: Umutcan Emre
     alias: umutcantezgel-cpu
-version: 3.0.0
-date-released: "2026-10-20"
+version: 3.1.0
+date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/umutcantezgel-cpu/Starpi"
 url: "https://www.starpi.app"

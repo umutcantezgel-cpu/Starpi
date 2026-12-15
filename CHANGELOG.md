@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-15
+
 ### Added
 
 - Demo recordings in the README (`docs/assets/video/`, MP4 with an animated WebP preview): the live
@@ -14,14 +16,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Dependencies: `@anthropic-ai/sdk` 1.3.0 (app and companion; it adds `@opentelemetry/api` 1.9.1,
+- Dependencies: `@anthropic-ai/sdk` 1.18.0 (app and companion; it adds `@opentelemetry/api` 1.9.1,
   Apache-2.0, and is itself Apache-2.0 from 1.0.0, with earlier contributions under MIT), `lucide`
-  1.75.0, `marked` 18.2.1, `@supabase/supabase-js` 2.119.1, `pdfjs-dist` 6.5.438,
+  1.89.0, `marked` 18.4.1, `@supabase/supabase-js` 2.120.0, `@fontsource-variable/plus-jakarta-sans` 5.3.1, `pdfjs-dist` 6.5.438,
   `@huggingface/transformers` 4.3.2 (same ONNX Runtime binary), `@mlc-ai/web-llm` 0.2.87 (same
   VRAM figures for every preset; the 26 compiled model libraries now come from `v0_2_87`, so their
   entries in `model-lock.json` moved there with new digests, and every other entry is unchanged),
-  `@playwright/test` 1.65.0, `mermaid` 12.3.0 with `katex` 0.19.1 (also the override under mermaid),
-  `@axe-core/playwright` 4.14.0, `eslint` 10.17.0, `fake-indexeddb` 6.2.8, `globals` 17.14.0,
+  `@playwright/test` 1.65.2, `mermaid` 12.4.1 with `katex` 0.19.1 (also the override under mermaid),
+  `@axe-core/playwright` 4.14.1, `eslint` 10.17.0, `fake-indexeddb` 6.2.9, `globals` 17.15.0,
   `jsdom` 30.1.3, ruff 0.17.3, `actions/setup-node` 7.2.0, `actions/setup-python` 7.1.0,
   `sigstore/cosign-installer` 4.1.4 and `github/codeql-action` 4.39.5 (also in the SARIF examples of
   both READMEs). The end-of-life register and the companion's NOTICE follow the new versions.
@@ -834,7 +836,8 @@ of 8 of 10 are reached for values, not for names (74 %) or negations (70 %).
 - First public release: knowledge base on Supabase with pgvector, knowledge graph, voice input,
   cloud and on-device (WebGPU) answers, and an installable PWA.
 
-[Unreleased]: https://github.com/umutcantezgel-cpu/Starpi/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/umutcantezgel-cpu/Starpi/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/umutcantezgel-cpu/Starpi/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/umutcantezgel-cpu/Starpi/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/umutcantezgel-cpu/Starpi/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/umutcantezgel-cpu/Starpi/compare/v1.3.0...v2.0.0
