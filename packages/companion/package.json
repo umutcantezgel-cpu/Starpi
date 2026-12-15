@@ -1,6 +1,6 @@
 {
   "name": "@starpi/companion",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Starpi Core, the local companion: a loopback service on your own machine that keeps notes, chats and secrets sealed at rest, signs every answer into a tamper-evident audit chain, talks to language models only through an explicit egress list, and pairs with the Starpi app in the browser.",
   "type": "module",
   "license": "MIT",
@@ -48,8 +48,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.3.0",
-    "@starpi/core": "3.0.0"
+    "@anthropic-ai/sdk": "1.18.0",
+    "@starpi/core": "3.1.0"
   },
   "peerDependencies": {
     "pdfjs-dist": "^6.3.289"
