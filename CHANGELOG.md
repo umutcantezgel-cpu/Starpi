@@ -16,12 +16,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - Dependencies: `@anthropic-ai/sdk` 1.3.0 (app and companion; it adds `@opentelemetry/api` 1.9.1,
   Apache-2.0, and is itself Apache-2.0 from 1.0.0, with earlier contributions under MIT), `lucide`
-  1.63.0, `marked` 18.1.2, `@supabase/supabase-js` 2.118.0,
-  `@huggingface/transformers` 4.3.2 (same ONNX Runtime binary, `model-lock.json` unchanged),
-  `@playwright/test` 1.64.1, `mermaid` 12.2.0 with `katex` 0.19.1 (also the override under mermaid),
-  `@axe-core/playwright` 4.14.0, `eslint` 10.13.0, `jsdom` 30.1.3, ruff 0.17.3,
-  `actions/setup-python` 7.1.0 and `github/codeql-action` 4.39.1 (also in the SARIF examples of both
-  READMEs). The end-of-life register and the companion's NOTICE follow the new versions.
+  1.75.0, `marked` 18.2.1, `@supabase/supabase-js` 2.119.1, `pdfjs-dist` 6.5.438,
+  `@huggingface/transformers` 4.3.2 (same ONNX Runtime binary), `@mlc-ai/web-llm` 0.2.87 (same
+  VRAM figures for every preset; the 26 compiled model libraries now come from `v0_2_87`, so their
+  entries in `model-lock.json` moved there with new digests, and every other entry is unchanged),
+  `@playwright/test` 1.65.0, `mermaid` 12.3.0 with `katex` 0.19.1 (also the override under mermaid),
+  `@axe-core/playwright` 4.14.0, `eslint` 10.17.0, `fake-indexeddb` 6.2.8, `globals` 17.14.0,
+  `jsdom` 30.1.3, ruff 0.17.3, `actions/setup-node` 7.2.0, `actions/setup-python` 7.1.0,
+  `sigstore/cosign-installer` 4.1.4 and `github/codeql-action` 4.39.5 (also in the SARIF examples of
+  both READMEs). The end-of-life register and the companion's NOTICE follow the new versions.
 - `@anthropic-ai/sdk` 1.x sends API version 2026-10-21 unless told otherwise, and that version
   refuses `temperature`, `top_p` and `top_k` on every model. The app's Anthropic adapter now sends
   its own version, 2023-06-01, in the SDK form as in the wire form, so Claude 4.6 and earlier keep
@@ -64,6 +67,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- `dompurify` 3.5.1, which sanitizes every rendered answer and document: 3.4.17 was affected by two
+  `SAFE_FOR_TEMPLATES` bypasses (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j). The app does not set
+  `SAFE_FOR_TEMPLATES`, so it was not exposed, but the release is current again and `npm audit`
+  is clean.
+- `cross-spawn` 7.1.2 under `eslint` (development only, not shipped): 7.0.6 was affected by three
+  advisories about command and argument injection on Windows (GHSA-ghv9-86vm-4v8m,
+  GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f).
+- `minimatch` 11.0.13 under `eslint` 10.17.0 (development only, not shipped): 10.2.6 was affected
+  by GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. `eslint` 10.14.0, which Dependabot proposed,
+  still depends on the 10.x line, so this takes 10.17.0.
 - `undici` 8.12.3 under `jsdom` (development and unit tests only, not shipped): 8.11.2 was affected
   by eight advisories fixed in 8.12.2 (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472, GHSA-xjj6-f33q-929c,
   GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm, GHSA-9fm3-97px-rjf6,
