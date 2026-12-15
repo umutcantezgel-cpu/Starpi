@@ -340,7 +340,7 @@ same when the statement moves. In GitHub Actions (the job needs `security-events
 
 ```yaml
 - run: npx --yes --package=@starpi/core@3 starpi-ground --answer docs/release-notes.md --source docs/spec --format sarif --output starpi.sarif
-- uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+- uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
   if: always()
   with:
     sarif_file: starpi.sarif
