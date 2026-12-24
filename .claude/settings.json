@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(vercel)",
+      "Bash(vercel:*)",
+      "Bash(npx vercel:*)",
+      "Bash(npx vercel@latest:*)",
+      "Bash(npx -y vercel:*)",
+      "Bash(pnpm dlx vercel:*)",
+      "Bash(bunx vercel:*)",
+      "Bash(curl *api.vercel.com*)",
+      "mcp__Vercel__deploy_to_vercel"
+    ]
+  }
+}
