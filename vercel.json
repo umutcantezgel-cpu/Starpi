@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
   "framework": null,
   "installCommand": "npm ci --ignore-scripts",
   "buildCommand": "npm run build",
