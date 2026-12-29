@@ -51,8 +51,8 @@ and the companion as `@starpi/companion`. MIT licence, UI in six languages.
 
 ## Setup
 
-- Node.js 22.13 or newer (`engines` in `package.json`; `.nvmrc` says 22). CI uses Node.js 22 and
-  also runs the companion on 24. npm 10 or newer.
+- Node.js 26 (`engines` in `package.json`, `.nvmrc`), npm 11 or newer. The published packages still
+  support Node.js 22.13 or newer; CI runs the companion on 22, 24 and 26.
 - Install exactly the lockfile, without install scripts (as CI and Vercel do):
   `npm ci --ignore-scripts`
 - End-to-end tests need Chromium: `npx playwright install chromium` (CI adds `--with-deps`), or set

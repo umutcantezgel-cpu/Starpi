@@ -894,7 +894,7 @@ Ollama must allow the origin (`OLLAMA_ORIGINS`).
 
 ## Quickstart
 
-Prerequisites: Node.js 22.13+ (`.nvmrc`), npm 10+. Python 3.11+ only for the optional library publisher.
+Prerequisites: Node.js 26 (`.nvmrc`), npm 11+. Python 3.11+ only for the optional library publisher.
 
 ```bash
 git clone https://github.com/umutcantezgel-cpu/Starpi.git
@@ -1051,7 +1051,7 @@ Details and known limitations are in [SECURITY.md](SECURITY.md#known-limitations
 | `frontend` | ESLint, TypeScript, unit tests, a typed dry-run pack of `@starpi/core`, production build, `verify-dist` (CSP compatibility, header parity, assets, service worker, first-load budget, no key in the bundles), generated headers, licence gate, end-of-life register, public hygiene |
 | `e2e` | Playwright on desktop and mobile viewports under the production headers, against a mocked Supabase and local provider fakes: zero CSP violations, cross-origin isolation, the thread and its modes, providers, pools and the relay, tools, canvas and compare, voice, research, sync, the companion, persistence, the move from 2.1, offline use, axe, and every Mermaid diagram |
 | `backend` | The library publisher on Python 3.11 and 3.13: ruff, byte-compilation and offline unit tests against mocked HTTP |
-| `companion` | `@starpi/companion` on Node.js 22 and 24: typecheck, tests, dependency and licence checks, and an install of the offline bundle from its tarball |
+| `companion` | `@starpi/companion` on Node.js 22, 24 and 26: typecheck, tests, dependency and licence checks, and an install of the offline bundle from its tarball |
 | `companion-systemd` | The offline bundle under a systemd user manager: a transient unit with readiness and watchdog, then the installed user unit |
 | `voice-server` | The local voice server on Python 3.11 and 3.13 with fake engines: ruff, byte-compilation, unit tests |
 | `database` | Migration and RLS suite on PostgreSQL 16 with pgvector: live, fresh and legacy schemas, idempotency, schema parity, cross-user isolation, search |

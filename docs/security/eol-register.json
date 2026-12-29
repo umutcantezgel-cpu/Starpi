@@ -1,23 +1,32 @@
 {
   "$comment": "End-of-life register of what Starpi runs on and ships, checked by scripts/eol-check.mjs (npm run eol:check, also in CI). A component whose end of life falls within horizonMonths is a warning (an error with --strict, for releases); a passed date, an incomplete entry, a version that no longer matches .nvmrc, package-lock.json or the workflows, and a production dependency of package.json without an entry are errors. eol: 'YYYY-MM-DD', 'YYYY-MM' (read as the first of the month, so warnings come early) or null when the project publishes no end of life; a date needs a source. kind: runtime, npm (a shipped package), service (an external API) or tooling (build and CI only). Update an entry together with the upgrade it describes.",
   "horizonMonths": 12,
-  "reviewed": "2026-10-16",
+  "reviewed": "2026-12-29",
   "components": [
+    {
+      "name": "Node.js",
+      "version": "26",
+      "kind": "runtime",
+      "usedFor": "build, unit and end-to-end tests, scripts/serve.mjs and CI (.nvmrc); the Vercel Functions",
+      "nvmrc": true,
+      "eol": "2029-04-30",
+      "source": "https://nodejs.org/en/about/previous-releases",
+      "note": "Active LTS."
+    },
     {
       "name": "Node.js",
       "version": "22",
       "kind": "runtime",
-      "usedFor": "build, unit and end-to-end tests, scripts/serve.mjs and CI (.nvmrc); the Vercel Functions",
-      "nvmrc": true,
+      "usedFor": "supported runtime of the published packages (engines >=22.13), tested in the CI matrix of the companion",
       "eol": "2027-04-30",
       "source": "https://nodejs.org/en/about/previous-releases",
-      "note": "Maintenance LTS. Move .nvmrc and the workflows to Node.js 24 well before the date."
+      "note": "Maintenance LTS. Drop it from the matrix before the date."
     },
     {
       "name": "Node.js",
       "version": "24",
       "kind": "runtime",
-      "usedFor": "supported runtime (package.json engines >=22.13), recommended for new installs",
+      "usedFor": "supported runtime of the published packages, tested in the CI matrix of the companion",
       "eol": "2028-04-30",
       "source": "https://nodejs.org/en/about/previous-releases",
       "note": "Active LTS."
@@ -65,7 +74,7 @@
     },
     {
       "name": "WebLLM",
-      "version": "0.2.87",
+      "version": "0.2.89",
       "kind": "npm",
       "npm": "@mlc-ai/web-llm",
       "usedFor": "on-device chat models on the graphics processor (src/js/webgpu)",
@@ -92,7 +101,7 @@
     },
     {
       "name": "Anthropic TypeScript SDK",
-      "version": "1.18.0",
+      "version": "1.25.0",
       "kind": "npm",
       "npm": "@anthropic-ai/sdk",
       "usedFor": "the Claude adapter of the provider layer, loaded lazily, and the companion's Anthropic brain",
@@ -101,7 +110,7 @@
     },
     {
       "name": "highlight.js",
-      "version": "11.12.0",
+      "version": "11.13.0",
       "kind": "npm",
       "npm": "highlight.js",
       "usedFor": "syntax highlighting of code blocks, loaded lazily with the rendering extras",
@@ -119,7 +128,7 @@
     },
     {
       "name": "Supabase JavaScript client",
-      "version": "2.120.0",
+      "version": "2.121.0",
       "kind": "npm",
       "npm": "@supabase/supabase-js",
       "usedFor": "the shared knowledge base and the optional account features",
@@ -128,7 +137,7 @@
     },
     {
       "name": "DOMPurify",
-      "version": "3.5.1",
+      "version": "3.5.2",
       "kind": "npm",
       "npm": "dompurify",
       "usedFor": "sanitizing every rendered answer and document",
@@ -137,7 +146,7 @@
     },
     {
       "name": "marked",
-      "version": "18.4.1",
+      "version": "18.4.4",
       "kind": "npm",
       "npm": "marked",
       "usedFor": "Markdown rendering",
@@ -145,7 +154,7 @@
     },
     {
       "name": "Lucide",
-      "version": "1.89.0",
+      "version": "1.96.0",
       "kind": "npm",
       "npm": "lucide",
       "usedFor": "interface icons",
