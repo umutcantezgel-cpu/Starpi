@@ -67,7 +67,7 @@
     "pwa"
   ],
   "dependencies": {
-    "@anthropic-ai/sdk": "1.25.0",
+    "@anthropic-ai/sdk": "1.24.0",
     "@fontsource-variable/plus-jakarta-sans": "5.3.1",
     "@huggingface/transformers": "4.3.2",
     "@mlc-ai/web-llm": "0.2.89",
