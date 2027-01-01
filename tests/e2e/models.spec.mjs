@@ -237,6 +237,8 @@ test.describe('model picker', () => {
     await page.click('[data-action="set-chat-mode"][data-arg="free"]');
     await ask(page, 'Hello?');
     await expect.poll(() => asked).toBe(true);
+    const messages = page.locator('#chatMessages');
+    await expect(messages).toHaveAttribute('aria-busy', 'true');
 
     await page.selectOption('#engineSelector', 'auto');
     await expect.poll(() => dialogs.length).toBe(1);
@@ -245,7 +247,9 @@ test.describe('model picker', () => {
     expect(await page.evaluate(() => localStorage.getItem('starpi_assistant_v1'))).toBe(`nvidia:${NVIDIA_DEFAULT_MODEL}`);
 
     release();
-    await expect(page.locator('#chatMessages')).toContainText('Hello from the cloud.');
+    await expect(messages).toContainText('Hello from the cloud.');
+    // The text can be visible while the turn is still being saved.
+    await expect(messages).toHaveAttribute('aria-busy', 'false');
     await page.selectOption('#engineSelector', 'auto');
     await expect(page.locator('#cfgComputeMode')).toHaveValue('auto');
     expect(await page.evaluate(() => localStorage.getItem('starpi_assistant_v1'))).toBe('auto');
