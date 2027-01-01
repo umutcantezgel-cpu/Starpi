@@ -7,4 +7,4 @@ faster-whisper==1.2.1
 # Speech output: piper-tts (GPL-3.0-or-later). server.py never imports it; it starts Piper's own
 # command line (python -I -m piper) as a separate program for each request. Leave this line out,
 # and start the server with --no-tts, when you want speech input only.
-piper-tts==1.8.0
+piper-tts==1.9.2
